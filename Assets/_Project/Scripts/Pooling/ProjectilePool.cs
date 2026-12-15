@@ -43,7 +43,15 @@ namespace BulletHell.Pooling
 
         private void OnDestroyProjectile(Projectile proj)
         {
-            Destroy(proj.gameObject);
+            if (proj != null)
+            {
+                Destroy(proj.gameObject);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            _pool?.Clear();
         }
 
         public void SpawnProjectile(Vector2 position, Vector2 direction, float speed, float maxLifetime = 3f)

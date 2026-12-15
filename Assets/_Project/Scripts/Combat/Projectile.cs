@@ -3,8 +3,11 @@ using UnityEngine;
 
 namespace BulletHell.Combat
 {
+    [RequireComponent(typeof(Collider2D))]
     public class Projectile : MonoBehaviour
     {
+        [SerializeField] private int damage = 1;
+
         private Vector2 _direction;
         private float _speed;
         private float _lifeTimer;
@@ -26,6 +29,15 @@ namespace BulletHell.Combat
             _lifeTimer -= Time.deltaTime;
             if (_lifeTimer <= 0f)
             {
+                ReturnToPool();
+            }
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.TryGetComponent<IDamageable>(out var damageable))
+            {
+                damageable.TakeDamage(damage);
                 ReturnToPool();
             }
         }

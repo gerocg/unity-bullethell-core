@@ -1,2 +1,17 @@
 fileFormatVersion: 2
 guid: a419e87f1ab645c41894fc187a622521
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - playerBulletPool: {fileID: 1584718575593398639, guid: 48ed87eec246d0740812315193840f62, type: 3}
+  - centerFirePoint: {instanceID: 0}
+  - leftFirePoint: {instanceID: 0}
+  - rightFirePoint: {instanceID: 0}
+  - leftCannonVisual: {instanceID: 0}
+  - rightCannonVisual: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
