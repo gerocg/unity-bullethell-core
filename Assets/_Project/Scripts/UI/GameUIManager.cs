@@ -7,6 +7,7 @@ using BulletHell.Combat;
 using BulletHell.Core;
 using BulletHell.Data;
 using BulletHell.Player;
+using BulletHell.Persistence;
 
 namespace BulletHell.UI
 {
@@ -32,6 +33,12 @@ namespace BulletHell.UI
         [Header("Game Over Panel")]
         [SerializeField] private GameObject gameOverPanel;
         [SerializeField] private TextMeshProUGUI finalScoreText;
+
+        [Header("Records (JSON)")]
+        [SerializeField] private TextMeshProUGUI highScoreText;
+
+        private int _currentPhase = 1;
+        private GameSaveData _saveData;
 
         private int _currentScore = 0;
 
@@ -60,6 +67,11 @@ namespace BulletHell.UI
             gameOverPanel.SetActive(false);
             UpdateHealthUI(playerHealth.CurrentHealth, playerHealth.MaxHealth);
             AddScore(0);
+            _saveData = SaveSystem.Load();
+            if (highScoreText != null)
+            {
+                highScoreText.text = $"BEST: {_saveData.highScore}";
+            }
         }
 
         private void UpdateHealthUI(int current, int max)
@@ -75,6 +87,7 @@ namespace BulletHell.UI
 
         private void UpdatePhaseUI(int phaseNumber, string phaseName)
         {
+            _currentPhase = phaseNumber;
             phaseText.text = $"FASE {phaseNumber}: {phaseName}";
         }
 
@@ -134,12 +147,18 @@ namespace BulletHell.UI
             waveManager.NotifyUpgradeSelected();
         }
 
+        
         private void HandlePlayerDied()
         {
             Time.timeScale = 0f;
             player.gameObject.SetActive(false);
+
+            bool isNewRecord = SaveSystem.TrySaveRecord(_currentScore, _currentPhase);
+            _saveData = SaveSystem.Load();
+
             gameOverPanel.SetActive(true);
-            finalScoreText.text = $"PUNTUACIÓN FINAL: {_currentScore}";
+            string recordTag = isNewRecord ? "\n¡NUEVO RÉCORD!" : "";
+            finalScoreText.text = $"PUNTUACIÓN FINAL: {_currentScore}\nRÉCORD: {_saveData.highScore} (FASE MÁX: {_saveData.highestPhase}){recordTag}";
         }
 
         public void RestartGame()

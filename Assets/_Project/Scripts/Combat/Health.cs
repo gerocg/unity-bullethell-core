@@ -38,5 +38,11 @@ namespace BulletHell.Combat
                 OnDied?.Invoke();
             }
         }
+
+        public void ResetHealth()
+        {
+            CurrentHealth = MaxHealth;
+            OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        }
     }
 }

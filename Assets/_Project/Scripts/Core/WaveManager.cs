@@ -10,6 +10,8 @@ namespace BulletHell.Core
 {
     public class WaveManager : MonoBehaviour
     {
+        [SerializeField] private EnemyPool enemyPool;
+
         [Header("Phases (1 to 9)")]
         [SerializeField] private List<WaveConfigSO> phases;
         [SerializeField] private ProjectilePool enemyBulletPool;
@@ -101,11 +103,11 @@ namespace BulletHell.Core
 
         private void SpawnEnemy(EnemyController prefab, Vector2 position)
         {
-            // Nota: Para el siguiente paso de optimización podemos pasarlo a ObjectPool<EnemyController>
-            EnemyController instance = Instantiate(prefab, position, Quaternion.identity);
+            EnemyController instance = enemyPool.Get(prefab, position);
             _activeEnemies++;
 
-            if (instance.TryGetComponent<BulletEmitter>(out var emitter))
+            var emitter = instance.GetComponentInChildren<BulletEmitter>();
+            if (emitter != null)
             {
                 emitter.SetPool(enemyBulletPool);
             }
